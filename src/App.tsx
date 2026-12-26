@@ -289,7 +289,7 @@ export function App() {
           >
             <div className="upload-dropzone-text">
               <strong>Tap to upload or drag image here</strong>
-              <span>PNG, JPG, WEBP • Max 10MB per file</span>
+              <span>PNG, JPG, WEBP • Max 3MB per file</span>
             </div>
             <button
               type="button"
