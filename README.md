@@ -1,17 +1,16 @@
-# Maratha Warfield Weapon Classifier
+⚔️ Maratha Warfield Weapon Classifier
+An end-to-end, containerized Computer Vision microservice designed to automate the triage and identification of historical artifacts.
 
-Digital heritage preservation and artifact intelligence web app for classifying 15 Maratha-era historical weapon categories using server-side Gemini multimodal intelligence (`@google/genai`).
+📌 Project Overview
+Manual cataloging of museum artifacts is a severe operational bottleneck requiring rare, expensive domain expertise. This project provides a rapid AI-assisted triage engine. By leveraging a custom-trained Convolutional Neural Network (YOLOv8-classification), the system identifies 15 distinct classes of Maratha-era weaponry, presenting historians with Top-1 and Top-5 visual matches to accelerate digital preservation workflows.
 
-## Features
-- **Gemini Multimodal Classification**: Identifies all 15 Maratha weapon categories (`Barchi`, `Bhala`, `Bichwa`, `Cannon`, `Dand Patta`, `Dhal`, `Firangi`, `Indian Bow`, `Jambia`, `Katyar`, `Khanda`, `Khanjar`, `Musket`, `Talwar`, `Wagh Nakhe`) and flags out-of-distribution inputs as `NON WEAPON`.
-- **Feedback & Telemetry**: Records classification timings, confidence distributions, and user `Correct` / `Incorrect` verification in session logs.
-- **Project Research Page**: Includes the ICT4SD 2026 research paper viewer and link to the Mendeley Maratha Weaponry Dataset.
-- **Mobile-Responsive Experience**: Optimized for phones, tablets, and desktop screens with full-screen entrance animation and looping dhal-and-talwar classifying loader.
-
-## Run Locally
-```bash
-npm install
-npm run dev
-```
-
-Set `GEMINI_API_KEY` in your environment (or **Settings > Secrets** in AI Studio) before starting the server.
+🧠 Model & Data Engineering
+Dataset Curation: Physically collected and web-scraped 1,787 images across 15 unbalanced weapon categories.
+Stratified Splitting: Engineered a strict 70:15:15 partition (Train/Val/Test) per class to prevent data leakage and ensure fair evaluation across minority classes.
+Transfer Learning: Fine-tuned a lightweight yolov8s-cls backbone at a 512x512 resolution to capture fine hilt and blade contours while keeping the export size under 11MB for edge deployment.
+Out-of-Distribution (OOD) Handling: Implemented a strict 60% Softmax confidence threshold in the inference layer to actively catch and flag non-weapon images, mitigating neural network overconfidence.
+🏗️ System Architecture
+Frontend: Interactive Streamlit dashboard with Plotly telemetry visualizations.
+Inference Engine: PyTorch / Ultralytics YOLO.
+Persistence: Automated SQLite database logging (timestamp, predicted class, confidence score, inference latency) for model monitoring and data-drift analysis.
+Deployment: Fully containerized using Docker, with OpenCV system dependencies explicitly managed for cross-platform portability.
